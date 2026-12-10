@@ -1,8 +1,12 @@
+import { lazy, Suspense } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowUpRight, Award, FileCheck2, ShieldCheck, Star, ThumbsUp } from 'lucide-react'
 import { COMPANY, HERO_STATS } from '../lib/constants'
 import { openWhatsApp } from '../lib/whatsapp'
-import { HeroScene3D } from './HeroScene3D'
+
+const HeroScene3D = lazy(() =>
+  import('./HeroScene3D').then((m) => ({ default: m.HeroScene3D })),
+)
 
 const statIcons = {
   award: Award,
@@ -26,7 +30,9 @@ export function Hero() {
 
       {/* Interactive 3D WebGL architectural seal in background */}
       <div className="pointer-events-none absolute inset-x-0 top-12 h-[540px]">
-        <HeroScene3D />
+        <Suspense fallback={null}>
+          <HeroScene3D />
+        </Suspense>
       </div>
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 pb-14 pt-12 sm:px-6 lg:px-10 lg:pt-20">
