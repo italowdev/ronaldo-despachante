@@ -11,17 +11,14 @@ const navLinks = [
 
 export function Navbar() {
   return (
-    <header className="fixed left-0 right-0 top-0 z-50 border-b border-white/[0.07] bg-slate-950/85 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-10">
+    <header className="fixed left-0 right-0 top-0 z-50 border-b border-white/[0.08] bg-navy-950/85 backdrop-blur-xl">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-10">
         <a href="#" className="flex items-center gap-2.5">
           <img
-            src="/favicon.png"
+            src="/logo-rd head.png"
             alt="Ronaldo Despachante"
-            className="h-9 w-9 rounded-lg object-contain"
+            className="h-11 w-auto object-contain"
           />
-          <span className="font-display text-lg font-bold tracking-tight text-white">
-            Ronaldo<span className="text-ochre-400">.</span>
-          </span>
         </a>
 
         <nav

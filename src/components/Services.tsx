@@ -42,9 +42,13 @@ export function Services() {
 
   return (
     <SectionWrapper id="servicos" className="bg-white px-3 py-6 sm:px-6 lg:px-10">
-      <div className="mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-slate-900 px-5 py-14 text-white shadow-editorial sm:px-10 lg:px-12 lg:py-20">
+      <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-navy-900 px-5 py-14 text-white shadow-editorial sm:px-10 lg:px-12 lg:py-20">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_15%,rgba(29,86,184,0.35),transparent_55%)]"
+        />
         {/* Header row matching reference */}
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div className="relative flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <span className="pill-badge-dark">Nossos Serviços</span>
             <h2 className="mt-4 font-display text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-[2.75rem]">
@@ -70,7 +74,7 @@ export function Services() {
                 type="button"
                 onClick={() => scrollTrack('next')}
                 aria-label="Próximos serviços"
-                className="btn-circle-action border-white bg-white text-slate-950 hover:bg-ochre-400 hover:border-ochre-400 hover:text-white"
+                className="btn-circle-action border-white bg-white text-navy-950 hover:bg-ochre-400 hover:border-ochre-400 hover:text-white"
               >
                 <ArrowRight className="h-4 w-4" />
               </button>
@@ -90,10 +94,10 @@ export function Services() {
             return (
               <article
                 key={service.id}
-                className={`group flex w-[285px] shrink-0 snap-start flex-col justify-between rounded-2xl p-5 transition-[transform,border-color,box-shadow] duration-200 sm:w-[300px] ${
+                className={`group relative flex w-[285px] shrink-0 snap-start flex-col justify-between rounded-2xl p-5 transition-[transform,border-color,box-shadow] duration-200 sm:w-[300px] ${
                   isDark
-                    ? 'border border-white/12 bg-slate-850 text-white shadow-card-dark hover:border-ochre-500/40'
-                    : 'border border-slate-200/80 bg-white text-slate-900 shadow-card-light hover:border-ochre-500/50'
+                    ? 'border border-white/15 bg-navy-800/95 text-white shadow-card-dark hover:border-ochre-400/50'
+                    : 'border border-slate-200/80 bg-white text-navy-950 shadow-card-light hover:border-ochre-500/50'
                 }`}
               >
                 <div>
@@ -109,7 +113,7 @@ export function Services() {
 
                   <h3
                     className={`mt-4 font-display text-xl font-bold leading-snug ${
-                      isDark ? 'text-white' : 'text-slate-950'
+                      isDark ? 'text-white' : 'text-navy-950'
                     }`}
                   >
                     {service.title}
@@ -119,7 +123,7 @@ export function Services() {
                   <div
                     className={`relative mt-4 flex h-32 items-center justify-center overflow-hidden rounded-xl border ${
                       isDark
-                        ? 'border-white/10 bg-gradient-to-br from-slate-800 to-slate-950'
+                        ? 'border-white/10 bg-gradient-to-br from-navy-700/60 to-navy-950'
                         : 'border-slate-200/70 bg-gradient-to-br from-alabaster to-slate-100'
                     }`}
                   >

@@ -4,20 +4,21 @@ export default {
   theme: {
     extend: {
       colors: {
-        slate: {
-          950: '#0C141C',
-          900: '#111C26',
-          850: '#16232F',
-          800: '#1B2B3A',
-          700: '#243748',
+        navy: {
+          950: '#031026',
+          900: '#061A3A',
+          850: '#082149',
+          800: '#0A2756',
+          700: '#123C82',
+          600: '#1D56B8',
         },
         ochre: {
-          300: '#E5C983',
-          400: '#D4B263',
-          500: '#C49B45',
-          600: '#A67F2E',
+          300: '#F5D07A',
+          400: '#F0BC52',
+          500: '#D89B2B',
+          600: '#B87E1A',
         },
-        alabaster: '#F7F8FA',
+        alabaster: '#F4F7FB',
       },
       fontFamily: {
         sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
@@ -25,9 +26,9 @@ export default {
         mono: ['"IBM Plex Mono"', 'monospace'],
       },
       boxShadow: {
-        editorial: '0 24px 60px -15px rgba(12, 20, 28, 0.35)',
-        'card-light': '0 10px 30px -10px rgba(12, 20, 28, 0.08)',
-        'card-dark': '0 20px 50px -15px rgba(0, 0, 0, 0.45)',
+        editorial: '0 24px 60px -15px rgba(3, 16, 38, 0.45)',
+        'card-light': '0 10px 30px -10px rgba(6, 26, 58, 0.08)',
+        'card-dark': '0 20px 50px -15px rgba(2, 10, 26, 0.55)',
       },
     },
   },

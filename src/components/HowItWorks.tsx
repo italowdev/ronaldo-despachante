@@ -11,7 +11,7 @@ export function HowItWorks() {
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <span className="pill-badge-light">Nosso Processo</span>
-            <h2 className="mt-4 font-display text-3xl font-bold leading-tight text-slate-950 sm:text-4xl lg:text-[2.65rem]">
+            <h2 className="mt-4 font-display text-3xl font-bold leading-tight text-navy-950 sm:text-4xl lg:text-[2.65rem]">
               Resolva Tudo Em 3 Passos
             </h2>
           </div>
@@ -54,7 +54,7 @@ export function HowItWorks() {
                     <span className="font-mono text-xs font-medium text-ochre-600">
                       {step.number}
                     </span>
-                    <h3 className="font-display text-xl font-bold text-slate-950">
+                    <h3 className="font-display text-xl font-bold text-navy-950">
                       {step.title}
                     </h3>
                   </div>

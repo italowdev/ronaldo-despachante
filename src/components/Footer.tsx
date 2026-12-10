@@ -11,19 +11,16 @@ const quickLinks = [
 
 export function Footer() {
   return (
-    <footer id="contato" className="border-t border-white/10 bg-slate-950 text-white">
+    <footer id="contato" className="border-t border-white/10 bg-navy-950 text-white">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-10">
         <div className="grid gap-10 md:grid-cols-3">
           <div>
             <div className="flex items-center gap-3">
               <img
-                src="/favicon.png"
+                src="/logo-rd head.png"
                 alt="Ronaldo Despachante"
-                className="h-10 w-10 rounded-lg object-contain"
+                className="h-11 w-auto object-contain"
               />
-              <span className="font-display text-lg font-bold text-white">
-                {COMPANY.name}
-              </span>
             </div>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/55">
               Documentação veicular com agilidade, segurança e atendimento

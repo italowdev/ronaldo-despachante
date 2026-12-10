@@ -6,10 +6,14 @@ export function FinalCTA() {
   return (
     <SectionWrapper className="bg-white px-4 pb-16 pt-4 sm:px-6 lg:px-10">
       <div className="mx-auto max-w-7xl">
-        <div className="relative overflow-hidden rounded-[2rem] bg-slate-950 px-8 py-14 text-center text-white shadow-editorial sm:px-16 sm:py-20">
+        <div className="relative overflow-hidden rounded-[2rem] bg-navy-950 px-8 py-14 text-center text-white shadow-editorial sm:px-16 sm:py-20">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(196,155,69,0.14),transparent_68%)]"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(29,86,184,0.35),rgba(3,16,38,0.95)_70%)]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(216,155,43,0.14),transparent_60%)]"
           />
 
           <div className="relative mx-auto max-w-2xl">

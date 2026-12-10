@@ -17,15 +17,20 @@ const statIcons = {
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden bg-slate-950 pt-24 text-white">
-      {/* Subtle radial studio lighting */}
+    <section className="relative overflow-hidden bg-navy-950 pt-24 text-white">
+      {/* Royal navy studio lighting matching brand banner */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_35%,rgba(27,43,58,0.85)_0%,rgba(12,20,28,1)_72%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_30%,rgba(18,60,130,0.65)_0%,rgba(6,26,58,0.92)_48%,rgba(3,16,38,1)_82%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(196,155,69,0.10),transparent_55%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_55%_38%,rgba(216,155,43,0.12),transparent_52%)]"
+      />
+      {/* Subtle diagonal geometric light accent */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 top-10 h-96 w-96 rotate-45 rounded-[3rem] border border-navy-600/25 bg-gradient-to-br from-navy-700/20 to-transparent"
       />
 
       {/* Interactive 3D WebGL architectural seal in background */}
@@ -71,7 +76,7 @@ export function Hero() {
             <div className="w-full max-w-sm rounded-2xl border border-white/10 bg-white/[0.05] p-5 shadow-card-dark backdrop-blur-xl">
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
-                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white font-display text-xs font-bold text-slate-950">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white font-display text-xs font-bold text-navy-950">
                     G
                   </span>
                   <span className="flex h-7 w-7 items-center justify-center rounded-full bg-ochre-500/20 text-ochre-400">

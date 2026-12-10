@@ -12,7 +12,7 @@ export function FAQ() {
       <div className="mx-auto max-w-3xl">
         <div className="text-center">
           <span className="pill-badge-light">Dúvidas Frequentes</span>
-          <h2 className="mt-4 font-display text-3xl font-bold leading-tight text-slate-950 sm:text-4xl">
+          <h2 className="mt-4 font-display text-3xl font-bold leading-tight text-navy-950 sm:text-4xl">
             Perguntas frequentes
           </h2>
         </div>
@@ -32,7 +32,7 @@ export function FAQ() {
                   className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
                   aria-expanded={isOpen}
                 >
-                  <span className="font-display font-semibold text-slate-950">
+                  <span className="font-display font-semibold text-navy-950">
                     {item.question}
                   </span>
                   <ChevronDown

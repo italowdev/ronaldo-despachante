@@ -21,7 +21,7 @@ export function Testimonials() {
   const next = () => setCurrent((c) => (c + 1) % TESTIMONIALS.length)
 
   return (
-    <SectionWrapper id="depoimentos" className="bg-slate-950 text-white section-padding">
+    <SectionWrapper id="depoimentos" className="bg-navy-950 text-white section-padding">
       <div className="mx-auto max-w-5xl">
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>
@@ -44,7 +44,7 @@ export function Testimonials() {
               type="button"
               onClick={next}
               aria-label="Próximo depoimento"
-              className="btn-circle-action border-white bg-white text-slate-950 hover:border-ochre-400 hover:bg-ochre-400 hover:text-white"
+              className="btn-circle-action border-white bg-white text-navy-950 hover:border-ochre-400 hover:bg-ochre-400 hover:text-white"
             >
               <ArrowRight className="h-4 w-4" />
             </button>
@@ -59,7 +59,7 @@ export function Testimonials() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-              className="rounded-3xl border border-white/10 bg-slate-900/90 p-7 shadow-card-dark sm:p-10"
+              className="rounded-3xl border border-white/10 bg-navy-900/90 p-7 shadow-card-dark sm:p-10"
             >
               <div className="flex items-center justify-between">
                 <Quote className="h-8 w-8 text-ochre-400/50" />
@@ -85,7 +85,7 @@ export function Testimonials() {
                   <p className="text-xs text-white/50">{testimonial.role}</p>
                 </div>
                 <div className="ml-auto hidden items-center gap-2 sm:flex">
-                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white font-display text-xs font-bold text-slate-950">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white font-display text-xs font-bold text-navy-950">
                     G
                   </span>
                   <span className="font-mono text-[11px] uppercase tracking-wider text-white/45">

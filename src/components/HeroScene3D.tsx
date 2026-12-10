@@ -39,7 +39,7 @@ export function HeroScene3D() {
     const ambient = new THREE.AmbientLight(0xffffff, 0.55)
     scene.add(ambient)
 
-    const keyLight = new THREE.DirectionalLight(0xe5c983, 1.8)
+    const keyLight = new THREE.DirectionalLight(0xf0bc52, 1.9)
     keyLight.position.set(4, 5, 6)
     scene.add(keyLight)
 
@@ -49,26 +49,26 @@ export function HeroScene3D() {
     // Outer architectural precision ring
     const outerRingGeo = new THREE.TorusGeometry(2.15, 0.025, 16, 80)
     const ochreMat = new THREE.MeshStandardMaterial({
-      color: 0xc49b45,
+      color: 0xd89b2b,
       metalness: 0.78,
-      roughness: 0.28,
+      roughness: 0.25,
       transparent: true,
-      opacity: 0.55,
+      opacity: 0.65,
     })
     const outerRing = new THREE.Mesh(outerRingGeo, ochreMat)
     outerRing.rotation.x = Math.PI * 0.12
     group.add(outerRing)
 
-    // Inner tilted slate-metallic ring
+    // Inner tilted royal-blue metallic ring
     const innerRingGeo = new THREE.TorusGeometry(1.55, 0.02, 14, 64)
-    const slateMat = new THREE.MeshStandardMaterial({
-      color: 0x6b8299,
-      metalness: 0.7,
-      roughness: 0.35,
+    const royalMat = new THREE.MeshStandardMaterial({
+      color: 0x1d56b8,
+      metalness: 0.72,
+      roughness: 0.3,
       transparent: true,
-      opacity: 0.45,
+      opacity: 0.6,
     })
-    const innerRing = new THREE.Mesh(innerRingGeo, slateMat)
+    const innerRing = new THREE.Mesh(innerRingGeo, royalMat)
     innerRing.rotation.x = -Math.PI * 0.24
     innerRing.rotation.y = Math.PI * 0.18
     group.add(innerRing)
@@ -76,20 +76,20 @@ export function HeroScene3D() {
     // Central faceted geometric seal (low-poly icosahedron wireframe + subtle solid core)
     const coreGeo = new THREE.IcosahedronGeometry(0.95, 0)
     const coreWireMat = new THREE.MeshBasicMaterial({
-      color: 0xc49b45,
+      color: 0xf0bc52,
       wireframe: true,
       transparent: true,
-      opacity: 0.24,
+      opacity: 0.26,
     })
     const coreWire = new THREE.Mesh(coreGeo, coreWireMat)
     group.add(coreWire)
 
     const coreSolidMat = new THREE.MeshStandardMaterial({
-      color: 0x16232f,
-      metalness: 0.5,
-      roughness: 0.4,
+      color: 0x0a2756,
+      metalness: 0.55,
+      roughness: 0.35,
       transparent: true,
-      opacity: 0.65,
+      opacity: 0.7,
     })
     const coreSolid = new THREE.Mesh(new THREE.IcosahedronGeometry(0.88, 0), coreSolidMat)
     group.add(coreSolid)
@@ -150,7 +150,7 @@ export function HeroScene3D() {
       innerRingGeo.dispose()
       coreGeo.dispose()
       ochreMat.dispose()
-      slateMat.dispose()
+      royalMat.dispose()
       coreWireMat.dispose()
       coreSolidMat.dispose()
       renderer.dispose()

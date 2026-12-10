@@ -10,7 +10,7 @@ export function About() {
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-16">
           <div className="lg:col-span-5">
             <span className="pill-badge-light">Sobre Nós</span>
-            <h2 className="mt-5 font-display text-3xl font-bold leading-[1.12] text-slate-950 sm:text-4xl lg:text-[2.65rem]">
+            <h2 className="mt-5 font-display text-3xl font-bold leading-[1.12] text-navy-950 sm:text-4xl lg:text-[2.65rem]">
               Feito Com Agilidade, Guiado Pela Confiança
             </h2>
           </div>

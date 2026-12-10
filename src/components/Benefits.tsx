@@ -19,7 +19,7 @@ export function Benefits() {
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
             <span className="pill-badge-light">Vantagens</span>
-            <h2 className="mt-4 font-display text-3xl font-bold leading-tight text-slate-950 sm:text-4xl">
+            <h2 className="mt-4 font-display text-3xl font-bold leading-tight text-navy-950 sm:text-4xl">
               Por que escolher o Ronaldo Despachante?
             </h2>
           </div>
@@ -41,7 +41,7 @@ export function Benefits() {
                 <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-ochre-500/10 text-ochre-600 transition-colors duration-200 group-hover:bg-ochre-500 group-hover:text-white">
                   <Icon className="h-5 w-5" />
                 </div>
-                <h3 className="font-display text-lg font-bold text-slate-950">
+                <h3 className="font-display text-lg font-bold text-navy-950">
                   {benefit.title}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">
