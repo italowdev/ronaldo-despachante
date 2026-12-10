@@ -1,5 +1,7 @@
-import { motion } from 'framer-motion'
 import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
   BadgeCheck,
   CarFront,
   CreditCard,
@@ -9,9 +11,9 @@ import {
   Scale,
   Search,
   ShieldCheck,
-  ArrowRight,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
+import { useRef } from 'react'
 import { SERVICES } from '../lib/constants'
 import { openWhatsApp } from '../lib/whatsapp'
 import { SectionWrapper } from './SectionWrapper'
@@ -29,67 +31,143 @@ const iconMap: Record<string, LucideIcon> = {
 }
 
 export function Services() {
+  const trackRef = useRef<HTMLDivElement>(null)
+
+  const scrollTrack = (direction: 'prev' | 'next') => {
+    const el = trackRef.current
+    if (!el) return
+    const offset = direction === 'next' ? 340 : -340
+    el.scrollBy({ left: offset, behavior: 'smooth' })
+  }
+
   return (
-    <SectionWrapper id="serviços" className="section-padding">
-      <div className="mx-auto max-w-7xl">
-        <div className="text-center">
-          <motion.span
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="text-sm font-semibold uppercase tracking-widest text-gold-500"
-          >
-            Nossos Serviços
-          </motion.span>
-          <h2 className="section-title mt-3">Como podemos ajudar você?</h2>
-          <p className="section-subtitle mx-auto">
-            Soluções completas em documentação veicular com atendimento
-            personalizado e processos ágeis.
-          </p>
+    <SectionWrapper id="servicos" className="bg-white px-3 py-6 sm:px-6 lg:px-10">
+      <div className="mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-slate-900 px-5 py-14 text-white shadow-editorial sm:px-10 lg:px-12 lg:py-20">
+        {/* Header row matching reference */}
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div>
+            <span className="pill-badge-dark">Nossos Serviços</span>
+            <h2 className="mt-4 font-display text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-[2.75rem]">
+              Nossa <span className="text-ochre-400">Especialidade</span>
+            </h2>
+          </div>
+
+          <div className="flex flex-col items-start gap-4 md:items-end">
+            <p className="max-w-sm text-sm leading-relaxed text-white/65 md:text-right">
+              Soluções completas em documentação veicular com processos ágeis e
+              acompanhamento do início ao fim.
+            </p>
+            <div className="flex items-center gap-2.5">
+              <button
+                type="button"
+                onClick={() => scrollTrack('prev')}
+                aria-label="Serviços anteriores"
+                className="btn-circle-action border-white/15 bg-white/[0.06] text-white/80 hover:border-white/30 hover:bg-white/15 hover:text-white"
+              >
+                <ArrowLeft className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollTrack('next')}
+                aria-label="Próximos serviços"
+                className="btn-circle-action border-white bg-white text-slate-950 hover:bg-ochre-400 hover:border-ochre-400 hover:text-white"
+              >
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
         </div>
 
-        <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {SERVICES.map((service, index) => {
+        {/* Horizontal card track (snap-x) */}
+        <div
+          ref={trackRef}
+          className="mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {SERVICES.map((service) => {
             const Icon = iconMap[service.icon] ?? FileCheck
+            const isDark = service.featured
 
             return (
-              <motion.div
+              <article
                 key={service.id}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{ delay: index * 0.08, duration: 0.5 }}
-                whileHover={{ y: -8, rotateX: 2, rotateY: -2 }}
-                className="perspective-1000 group"
+                className={`group flex w-[285px] shrink-0 snap-start flex-col justify-between rounded-2xl p-5 transition-[transform,border-color,box-shadow] duration-200 sm:w-[300px] ${
+                  isDark
+                    ? 'border border-white/12 bg-slate-850 text-white shadow-card-dark hover:border-ochre-500/40'
+                    : 'border border-slate-200/80 bg-white text-slate-900 shadow-card-light hover:border-ochre-500/50'
+                }`}
               >
-                <div className="glass-dark relative h-full overflow-hidden rounded-2xl p-6 transition-all duration-500 group-hover:border-gold-500/30 group-hover:shadow-card">
-                  <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-gold-500/5 transition-all duration-500 group-hover:bg-gold-500/10" />
+                <div>
+                  <span
+                    className={`inline-block rounded-full border px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.14em] ${
+                      isDark
+                        ? 'border-white/15 bg-white/[0.06] text-white/75'
+                        : 'border-slate-200 bg-slate-50 text-slate-600'
+                    }`}
+                  >
+                    {service.category}
+                  </span>
 
-                  <div className="relative">
-                    <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-xl border border-gold-500/20 bg-gold-500/10 transition-transform duration-300 group-hover:scale-110">
-                      <Icon className="h-7 w-7 text-gold-500" />
-                    </div>
+                  <h3
+                    className={`mt-4 font-display text-xl font-bold leading-snug ${
+                      isDark ? 'text-white' : 'text-slate-950'
+                    }`}
+                  >
+                    {service.title}
+                  </h3>
 
-                    <h3 className="text-lg font-semibold text-white">{service.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-white/60">
-                      {service.description}
-                    </p>
-
-                    <motion.button
-                      whileHover={{ x: 4 }}
-                      onClick={() =>
-                        openWhatsApp(
-                          `Olá, vim pelo site e gostaria de um orçamento para ${service.title}.`,
-                        )
-                      }
-                      className="mt-5 flex items-center gap-2 text-sm font-semibold text-gold-400 transition-colors hover:text-gold-300"
+                  {/* Visual architectural frame */}
+                  <div
+                    className={`relative mt-4 flex h-32 items-center justify-center overflow-hidden rounded-xl border ${
+                      isDark
+                        ? 'border-white/10 bg-gradient-to-br from-slate-800 to-slate-950'
+                        : 'border-slate-200/70 bg-gradient-to-br from-alabaster to-slate-100'
+                    }`}
+                  >
+                    <div
+                      aria-hidden="true"
+                      className={`absolute -right-6 -top-6 h-24 w-24 rounded-full ${
+                        isDark ? 'bg-ochre-500/10' : 'bg-ochre-500/15'
+                      }`}
+                    />
+                    <div
+                      className={`flex h-14 w-14 items-center justify-center rounded-2xl border transition-transform duration-200 group-hover:scale-105 ${
+                        isDark
+                          ? 'border-ochre-500/30 bg-ochre-500/15 text-ochre-400'
+                          : 'border-slate-200 bg-white text-ochre-600 shadow-sm'
+                      }`}
                     >
-                      Solicitar
-                      <ArrowRight className="h-4 w-4" />
-                    </motion.button>
+                      <Icon className="h-7 w-7" />
+                    </div>
                   </div>
                 </div>
-              </motion.div>
+
+                <div className="mt-5 flex items-end justify-between gap-3">
+                  <p
+                    className={`text-xs leading-relaxed ${
+                      isDark ? 'text-white/65' : 'text-slate-600'
+                    }`}
+                  >
+                    {service.description}
+                  </p>
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      openWhatsApp(
+                        `Olá, vim pelo site e gostaria de um orçamento para ${service.title}.`,
+                      )
+                    }
+                    aria-label={`Solicitar ${service.title}`}
+                    className={`btn-circle-action ${
+                      isDark
+                        ? 'border-white/20 bg-white/10 text-white hover:border-ochre-500 hover:bg-ochre-500'
+                        : 'border-slate-200 bg-alabaster text-ochre-600 hover:border-ochre-500 hover:bg-ochre-500 hover:text-white'
+                    }`}
+                  >
+                    <ArrowUpRight className="h-4 w-4" />
+                  </button>
+                </div>
+              </article>
             )
           })}
         </div>

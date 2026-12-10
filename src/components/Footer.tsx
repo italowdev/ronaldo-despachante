@@ -1,73 +1,66 @@
-import { Instagram, MessageCircle, Clock } from 'lucide-react'
+import { Clock, Instagram, MessageCircle } from 'lucide-react'
 import { COMPANY } from '../lib/constants'
 import { openWhatsApp } from '../lib/whatsapp'
 
 const quickLinks = [
-  { label: 'Serviços', href: '#serviços' },
-  { label: 'Contato', href: '#faq' },
-  { label: 'WhatsApp', href: '#', action: () => openWhatsApp() },
+  { label: 'Sobre', href: '#sobre' },
+  { label: 'Serviços', href: '#servicos' },
+  { label: 'Processo', href: '#processo' },
+  { label: 'FAQ', href: '#faq' },
 ]
 
 export function Footer() {
   return (
-    <footer id="contato" className="border-t border-white/5 bg-navy-950">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="grid gap-12 md:grid-cols-3">
+    <footer id="contato" className="border-t border-white/10 bg-slate-950 text-white">
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-10">
+        <div className="grid gap-10 md:grid-cols-3">
           <div>
             <div className="flex items-center gap-3">
               <img
                 src="/favicon.png"
                 alt="Ronaldo Despachante"
-                className="h-12 w-auto"
+                className="h-10 w-10 rounded-lg object-contain"
               />
-              <span className="font-display text-lg font-semibold text-white">
+              <span className="font-display text-lg font-bold text-white">
                 {COMPANY.name}
               </span>
             </div>
-            <p className="mt-4 text-sm leading-relaxed text-white/50">
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/55">
               Documentação veicular com agilidade, segurança e atendimento
               personalizado. Resolva tudo sem burocracia.
             </p>
           </div>
 
           <div>
-            <h4 className="text-sm font-semibold uppercase tracking-wider text-gold-500">
-              Links Rápidos
+            <h4 className="font-mono text-xs font-medium uppercase tracking-widest text-ochre-400">
+              Navegação
             </h4>
-            <ul className="mt-4 space-y-3">
+            <ul className="mt-4 space-y-2.5">
               {quickLinks.map((link) => (
                 <li key={link.label}>
-                  {link.action ? (
-                    <button
-                      onClick={link.action}
-                      className="text-sm text-white/60 transition-colors hover:text-gold-400"
-                    >
-                      {link.label}
-                    </button>
-                  ) : (
-                    <a
-                      href={link.href}
-                      className="text-sm text-white/60 transition-colors hover:text-gold-400"
-                    >
-                      {link.label}
-                    </a>
-                  )}
+                  <a
+                    href={link.href}
+                    className="text-sm text-white/65 transition-colors duration-150 hover:text-ochre-400"
+                  >
+                    {link.label}
+                  </a>
                 </li>
               ))}
             </ul>
           </div>
 
           <div>
-            <h4 className="text-sm font-semibold uppercase tracking-wider text-gold-500">
+            <h4 className="font-mono text-xs font-medium uppercase tracking-widest text-ochre-400">
               Contato
             </h4>
-            <ul className="mt-4 space-y-4">
+            <ul className="mt-4 space-y-3.5">
               <li>
                 <button
+                  type="button"
                   onClick={() => openWhatsApp()}
-                  className="flex items-center gap-3 text-sm text-white/60 transition-colors hover:text-[#25D366]"
+                  className="flex items-center gap-3 text-sm text-white/65 transition-colors duration-150 hover:text-ochre-400"
                 >
-                  <MessageCircle className="h-4 w-4" />
+                  <MessageCircle className="h-4 w-4 text-ochre-400" />
                   {COMPANY.whatsapp}
                 </button>
               </li>
@@ -76,21 +69,21 @@ export function Footer() {
                   href={COMPANY.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 text-sm text-white/60 transition-colors hover:text-gold-400"
+                  className="flex items-center gap-3 text-sm text-white/65 transition-colors duration-150 hover:text-ochre-400"
                 >
-                  <Instagram className="h-4 w-4" />
+                  <Instagram className="h-4 w-4 text-ochre-400" />
                   {COMPANY.instagram}
                 </a>
               </li>
-              <li className="flex items-start gap-3 text-sm text-white/60">
-                <Clock className="mt-0.5 h-4 w-4 shrink-0" />
+              <li className="flex items-start gap-3 text-sm text-white/65">
+                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-ochre-400" />
                 {COMPANY.hours}
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-12 border-t border-white/5 pt-8 text-center text-sm text-white/40">
+        <div className="mt-12 border-t border-white/10 pt-7 text-center font-mono text-xs text-white/40">
           © {new Date().getFullYear()} {COMPANY.name}. Todos os direitos reservados.
         </div>
       </div>

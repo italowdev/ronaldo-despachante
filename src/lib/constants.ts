@@ -1,14 +1,23 @@
-export const WHATSAPP_NUMBER = '5511999999999'
+export const WHATSAPP_NUMBER = '5581991654492'
 export const WHATSAPP_MESSAGE =
   'Olá, vim pelo site e gostaria de um orçamento.'
 
 export const COMPANY = {
   name: 'Ronaldo Despachante',
+  shortName: 'Ronaldo',
+  credential: 'CREDENCIADO DETRAN-PE',
   whatsapp: '(81) 99165-4492',
   instagram: '@ronaldo_despachante',
   instagramUrl: 'https://instagram.com/ronaldo_despachante',
   hours: 'Segunda a Sexta, 8h às 18h',
 }
+
+export const HERO_STATS = [
+  { value: '10+', label: 'Anos de Experiência', icon: 'award' },
+  { value: '98%', label: 'Processos Aprovados', icon: 'thumbs-up' },
+  { value: '500+', label: 'Clientes Atendidos', icon: 'file-check' },
+  { value: '100%', label: 'Seguro e Transparente', icon: 'shield' },
+] as const
 
 export const TRUST_ITEMS = [
   'Atendimento rápido',
@@ -20,75 +29,108 @@ export const TRUST_ITEMS = [
 export const SERVICES = [
   {
     id: 'transferencia',
+    category: 'VEÍCULOS',
     title: 'Transferência de Veículos',
-    description: 'Compra e venda com total segurança e agilidade.',
+    description:
+      'Compra e venda com total segurança, vistoria orientada e emissão rápida do novo documento.',
     icon: 'car-front',
+    featured: false,
   },
   {
     id: 'licenciamento',
-    title: 'Licenciamento',
-    description: 'Renove seu licenciamento anual sem filas.',
+    category: 'REGULARIZAÇÃO',
+    title: 'Licenciamento Anual',
+    description:
+      'Renove seu CRLV-e anual sem filas, com conferência completa de taxas e débitos pendentes.',
     icon: 'file-check',
+    featured: true,
   },
   {
     id: 'primeira-habilitacao',
+    category: 'HABILITAÇÃO',
     title: 'Primeira Habilitação',
-    description: 'Acompanhamento completo do início ao fim.',
+    description:
+      'Acompanhamento completo desde a abertura do processo até a emissão da sua CNH.',
     icon: 'id-card',
+    featured: false,
   },
   {
     id: 'renovacao-cnh',
+    category: 'HABILITAÇÃO',
     title: 'Renovação de CNH',
-    description: 'CNH vencida? Regularizamos rapidamente.',
+    description:
+      'CNH vencida ou próxima do vencimento? Agendamos e regularizamos com agilidade.',
     icon: 'credit-card',
+    featured: false,
   },
   {
     id: 'segunda-via',
+    category: 'DOCUMENTOS',
     title: 'Segunda Via de Documentos',
-    description: 'CRLV, CRV e demais documentos veiculares.',
+    description:
+      'Emissão de segunda via de CRLV, CRV e demais documentos veiculares extraviados.',
     icon: 'files',
+    featured: true,
   },
   {
     id: 'regularizacao',
+    category: 'VEÍCULOS',
     title: 'Regularização de Veículos',
-    description: 'Pendências resolvidas com transparência.',
+    description:
+      'Resolução de bloqueios, restrições administrativas e pendências com total transparência.',
     icon: 'shield-check',
+    featured: false,
   },
   {
     id: 'consulta-debitos',
+    category: 'FINANCEIRO',
     title: 'Consulta de Débitos',
-    description: 'Verificamos multas, IPVA e taxas pendentes.',
+    description:
+      'Levantamento detalhado de multas, IPVA, licenciamento e taxas antes de fechar negócio.',
     icon: 'search',
+    featured: false,
   },
   {
     id: 'emplacamento',
-    title: 'Emplacamento',
-    description: 'Placas Mercosul e documentação completa.',
+    category: 'VEÍCULOS',
+    title: 'Emplacamento Mercosul',
+    description:
+      'Primeiro emplacamento e troca para padrão Mercosul com toda documentação em ordem.',
     icon: 'badge-check',
+    featured: true,
   },
   {
     id: 'recursos-multas',
+    category: 'DEFESA',
     title: 'Recursos de Multas',
-    description: 'Defesa administrativa com expertise.',
+    description:
+      'Defesa administrativa técnica e acompanhamento de pontuação para proteger sua CNH.',
     icon: 'scale',
+    featured: false,
   },
 ] as const
 
-export const STEPS = [
+export const PROCESS_CASES = [
   {
     number: '01',
-    title: 'Entre em contato pelo WhatsApp',
-    description: 'Fale com nossa equipe e conte o que precisa resolver.',
+    title: 'Contato inicial pelo WhatsApp',
+    category: 'TRIAGEM IMEDIATA',
+    timeline: 'RESPOSTA EM MINUTOS',
+    description: 'Você informa sua necessidade e recebe orientação clara sem compromisso.',
   },
   {
     number: '02',
-    title: 'Envie os documentos necessários',
-    description: 'Orientamos exatamente o que enviar — simples e rápido.',
+    title: 'Envio digital dos documentos',
+    category: 'ANÁLISE DOCUMENTAL',
+    timeline: 'LISTA PERSONALIZADA',
+    description: 'Conferimos cada documento pelo WhatsApp para evitar idas desnecessárias ao órgão.',
   },
   {
     number: '03',
-    title: 'Receba todo o suporte até a conclusão',
-    description: 'Acompanhamos cada etapa até a entrega final.',
+    title: 'Protocolo e entrega final',
+    category: 'CONCLUSÃO SEGURA',
+    timeline: 'ACOMPANHAMENTO TOTAL',
+    description: 'Cuidamos de toda a burocracia e avisamos em cada etapa até a entrega do documento.',
   },
 ] as const
 

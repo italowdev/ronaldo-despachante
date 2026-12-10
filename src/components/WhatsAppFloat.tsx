@@ -5,21 +5,15 @@ import { openWhatsApp } from '../lib/whatsapp'
 export function WhatsAppFloat() {
   return (
     <motion.button
-      initial={{ opacity: 0, scale: 0 }}
+      initial={{ opacity: 0, scale: 0.9 }}
       animate={{ opacity: 1, scale: 1 }}
-      transition={{ delay: 2, type: 'spring', stiffness: 200 }}
-      whileHover={{ scale: 1.1 }}
+      transition={{ delay: 1.2, duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
       whileTap={{ scale: 0.95 }}
       onClick={() => openWhatsApp()}
       aria-label="Falar no WhatsApp"
-      className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-glow-lg transition-shadow hover:shadow-[0_0_40px_rgba(37,211,102,0.6)] sm:bottom-8 sm:right-8 sm:h-16 sm:w-16"
+      className="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-[#25D366]/30 transition-[transform,box-shadow,background-color] duration-200 hover:bg-[#20bd5a] hover:shadow-[0_12px_32px_rgba(37,211,102,0.45)] sm:bottom-7 sm:right-7"
     >
-      <motion.span
-        animate={{ scale: [1, 1.2, 1] }}
-        transition={{ duration: 2, repeat: Infinity }}
-        className="absolute inset-0 rounded-full bg-[#25D366]/30"
-      />
-      <MessageCircle className="relative h-7 w-7 sm:h-8 sm:w-8" />
+      <MessageCircle className="h-6 w-6" />
     </motion.button>
   )
 }

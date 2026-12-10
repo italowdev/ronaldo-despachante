@@ -4,49 +4,30 @@ export default {
   theme: {
     extend: {
       colors: {
-        navy: {
-          950: '#050d1a',
-          900: '#0a1628',
-          800: '#0f2140',
-          700: '#152d54',
-          600: '#1c3a6b',
+        slate: {
+          950: '#0C141C',
+          900: '#111C26',
+          850: '#16232F',
+          800: '#1B2B3A',
+          700: '#243748',
         },
-        gold: {
-          300: '#f5e6b8',
-          400: '#e8c872',
-          500: '#d4af37',
-          600: '#b8942e',
+        ochre: {
+          300: '#E5C983',
+          400: '#D4B263',
+          500: '#C49B45',
+          600: '#A67F2E',
         },
+        alabaster: '#F7F8FA',
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        display: ['Playfair Display', 'Georgia', 'serif'],
+        sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+        display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        mono: ['"IBM Plex Mono"', 'monospace'],
       },
       boxShadow: {
-        glow: '0 0 40px rgba(212, 175, 55, 0.35)',
-        'glow-lg': '0 0 60px rgba(37, 211, 102, 0.45)',
-        glass: '0 8px 32px rgba(0, 0, 0, 0.37)',
-        card: '0 20px 60px rgba(0, 0, 0, 0.3)',
-      },
-      backgroundImage: {
-        'hero-gradient':
-          'linear-gradient(135deg, rgba(5,13,26,0.92) 0%, rgba(10,22,40,0.78) 45%, rgba(15,33,64,0.55) 100%)',
-      },
-      animation: {
-        float: 'float 6s ease-in-out infinite',
-        'float-delayed': 'float 6s ease-in-out 2s infinite',
-        'float-slow': 'float 8s ease-in-out 1s infinite',
-        'pulse-soft': 'pulse-soft 2.5s ease-in-out infinite',
-      },
-      keyframes: {
-        float: {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-16px)' },
-        },
-        'pulse-soft': {
-          '0%, 100%': { boxShadow: '0 0 0 0 rgba(37, 211, 102, 0.4)' },
-          '50%': { boxShadow: '0 0 0 12px rgba(37, 211, 102, 0)' },
-        },
+        editorial: '0 24px 60px -15px rgba(12, 20, 28, 0.35)',
+        'card-light': '0 10px 30px -10px rgba(12, 20, 28, 0.08)',
+        'card-dark': '0 20px 50px -15px rgba(0, 0, 0, 0.45)',
       },
     },
   },

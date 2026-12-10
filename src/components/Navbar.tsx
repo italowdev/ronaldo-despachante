@@ -1,51 +1,55 @@
-import { motion } from 'framer-motion'
-import { MessageCircle } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { openWhatsApp } from '../lib/whatsapp'
+
+const navLinks = [
+  { label: 'Sobre', href: '#sobre' },
+  { label: 'Serviços', href: '#servicos' },
+  { label: 'Processo', href: '#processo' },
+  { label: 'Depoimentos', href: '#depoimentos' },
+  { label: 'FAQ', href: '#faq' },
+]
 
 export function Navbar() {
   return (
-    <motion.header
-      initial={{ opacity: 0, y: -20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, delay: 0.1 }}
-      className="fixed left-0 right-0 top-0 z-50 border-b border-white/5 bg-navy-950/70 backdrop-blur-xl"
-    >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-        <a href="#" className="group flex items-center gap-3">
+    <header className="fixed left-0 right-0 top-0 z-50 border-b border-white/[0.07] bg-slate-950/85 backdrop-blur-xl">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-10">
+        <a href="#" className="flex items-center gap-2.5">
           <img
-            src="/logo-rd head.png"
+            src="/favicon.png"
             alt="Ronaldo Despachante"
-            className="h-16 w-auto"
+            className="h-9 w-9 rounded-lg object-contain"
           />
+          <span className="font-display text-lg font-bold tracking-tight text-white">
+            Ronaldo<span className="text-ochre-400">.</span>
+          </span>
         </a>
 
-        <nav className="hidden items-center gap-8 md:flex">
-          {[
-            { label: 'Serviços', href: '#serviços' },
-            { label: 'Como Funciona', href: '#como-funciona' },
-            { label: 'Depoimentos', href: '#depoimentos' },
-            { label: 'FAQ', href: '#faq' },
-          ].map((item) => (
+        <nav
+          aria-label="Navegação principal"
+          className="hidden items-center gap-1 rounded-full border border-white/10 bg-white/[0.04] px-2 py-1 md:flex"
+        >
+          {navLinks.map((item) => (
             <a
               key={item.label}
               href={item.href}
-              className="text-sm text-white/70 transition-colors hover:text-gold-400"
+              className="rounded-full px-3.5 py-1.5 text-xs font-medium text-white/75 transition-[color,background-color] duration-150 hover:bg-white/[0.08] hover:text-white"
             >
               {item.label}
             </a>
           ))}
         </nav>
 
-        <motion.button
-          whileHover={{ scale: 1.03 }}
-          whileTap={{ scale: 0.98 }}
-          onClick={() => openWhatsApp()}
-          className="flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-[#25D366]/20 transition-shadow hover:shadow-[#25D366]/40 sm:px-5"
+        <button
+          type="button"
+          onClick={() => openWhatsApp('Olá, vim pelo site e gostaria de um orçamento gratuito.')}
+          className="btn-ochre"
         >
-          <MessageCircle className="h-4 w-4" />
-          <span className="hidden sm:inline">WhatsApp</span>
-        </motion.button>
+          <span>Orçamento Grátis</span>
+          <span className="btn-ochre-icon">
+            <ArrowUpRight className="h-4 w-4" />
+          </span>
+        </button>
       </div>
-    </motion.header>
+    </header>
   )
 }

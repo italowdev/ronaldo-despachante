@@ -1,51 +1,42 @@
-import { motion } from 'framer-motion'
-import { MessageCircle } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { openWhatsApp } from '../lib/whatsapp'
 import { SectionWrapper } from './SectionWrapper'
 
 export function FinalCTA() {
   return (
-    <SectionWrapper className="section-padding">
-      <div className="mx-auto max-w-5xl">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.98 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="relative overflow-hidden rounded-3xl border border-gold-500/20 bg-gradient-to-br from-navy-800 via-navy-900 to-navy-950 px-8 py-16 text-center shadow-card sm:px-16 sm:py-20"
-        >
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(212,175,55,0.12),transparent_70%)]" />
-          <div className="absolute -left-20 -top-20 h-60 w-60 rounded-full bg-gold-500/5 blur-3xl" />
-          <div className="absolute -bottom-20 -right-20 h-60 w-60 rounded-full bg-gold-500/5 blur-3xl" />
+    <SectionWrapper className="bg-white px-4 pb-16 pt-4 sm:px-6 lg:px-10">
+      <div className="mx-auto max-w-7xl">
+        <div className="relative overflow-hidden rounded-[2rem] bg-slate-950 px-8 py-14 text-center text-white shadow-editorial sm:px-16 sm:py-20">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(196,155,69,0.14),transparent_68%)]"
+          />
 
-          <div className="relative">
-            <h2 className="font-display text-3xl font-bold text-white sm:text-4xl lg:text-5xl">
-              Pare de perder tempo com burocracia.
+          <div className="relative mx-auto max-w-2xl">
+            <span className="pill-badge-dark">Atendimento Imediato</span>
+            <h2 className="mt-5 font-display text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl">
+              Pare de perder tempo com{' '}
+              <span className="text-ochre-400">burocracia</span>.
             </h2>
-            <p className="mx-auto mt-5 max-w-2xl text-lg text-white/60">
-              Fale agora com nossa equipe e resolva sua documentação de forma
-              rápida e segura.
+            <p className="mt-4 text-base text-white/65 sm:text-lg">
+              Fale agora com nossa equipe pelo WhatsApp e resolva sua
+              documentação veicular de forma rápida e segura.
             </p>
 
-            <motion.button
-              animate={{
-                boxShadow: [
-                  '0 0 30px rgba(37,211,102,0.3)',
-                  '0 0 50px rgba(37,211,102,0.5)',
-                  '0 0 30px rgba(37,211,102,0.3)',
-                ],
-              }}
-              transition={{ duration: 2, repeat: Infinity }}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.98 }}
-              onClick={() => openWhatsApp()}
-              className="mt-10 inline-flex items-center gap-3 rounded-full bg-[#25D366] px-10 py-5 text-lg font-bold text-white transition-colors hover:bg-[#20bd5a] sm:px-14 sm:py-6 sm:text-xl"
-            >
-              <MessageCircle className="h-6 w-6 sm:h-7 sm:w-7" />
-              Chamar no WhatsApp
-            </motion.button>
+            <div className="mt-8 flex justify-center">
+              <button
+                type="button"
+                onClick={() => openWhatsApp()}
+                className="btn-ochre py-2 pl-6 pr-2 text-base"
+              >
+                <span>Chamar no WhatsApp</span>
+                <span className="btn-ochre-icon h-9 w-9">
+                  <ArrowUpRight className="h-4 w-4" />
+                </span>
+              </button>
+            </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </SectionWrapper>
   )

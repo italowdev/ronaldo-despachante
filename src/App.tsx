@@ -1,6 +1,7 @@
+import { MotionConfig } from 'framer-motion'
 import { Navbar } from './components/Navbar'
 import { Hero } from './components/Hero'
-import { TrustBar } from './components/TrustBar'
+import { About } from './components/About'
 import { Services } from './components/Services'
 import { HowItWorks } from './components/HowItWorks'
 import { Benefits } from './components/Benefits'
@@ -12,11 +13,11 @@ import { WhatsAppFloat } from './components/WhatsAppFloat'
 
 export default function App() {
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <Navbar />
       <main>
         <Hero />
-        <TrustBar />
+        <About />
         <Services />
         <HowItWorks />
         <Benefits />
@@ -26,6 +27,6 @@ export default function App() {
       </main>
       <Footer />
       <WhatsAppFloat />
-    </>
+    </MotionConfig>
   )
 }
